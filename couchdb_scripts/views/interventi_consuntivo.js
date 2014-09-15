@@ -15,16 +15,9 @@ function (doc) {
                             if('meta' in doc[tipo_bilancio][quadro_n][nome_titolo]){
                                 if('columns' in doc[tipo_bilancio][quadro_n][nome_titolo]['meta']){
 
-                                    // per i q4 e q5 salto il primo valore che e' sempre "Funzioni e servizi /Interventi Correnti"
-                                    var start_value=1;
-                                    if(quadro_n != '04' && quadro_n != '05'){
-                                        start_value = 0;
-                                    }
-
-
-                                    for(var k=start_value; k < doc[tipo_bilancio][quadro_n][nome_titolo]['meta']['columns'].length; k++){
+                                    for(var k=0; k < doc[tipo_bilancio][quadro_n][nome_titolo]['meta']['columns'].length; k++){
                                         var intervento_b = doc[tipo_bilancio][quadro_n][nome_titolo]['meta']['columns'][k];
-                                        emit([intervento_b.toLowerCase(), quadro_n],1)
+                                        emit([quadro_n+nome_titolo, intervento_b.toLowerCase()],1)
                                     }
                                 }
                             }
